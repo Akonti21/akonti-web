@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blog · Comunidad Akonti</title>
+  <meta name="description" content="Tendencias, normatividad y herramientas para contadores y curiosos. Blog de Akonti.">
+  <link rel="icon" href="assets/isotipo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html" class="brand" aria-label="Akonti, inicio">
+      <svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true"><use href="#isotipo"/></svg>
+      <span class="brand-word">AKONTI</span>
+    </a>
+    <nav class="mainnav" aria-label="Secciones">
+      <a href="index.html#inicio">Inicio</a>
+      <a href="index.html#servicios">Servicios</a>
+      <a href="index.html#declarago">DeclaraGo</a>
+      <a href="blog.html" class="active">Blog</a>
+      <a href="index.html#contacto">Contacto</a>
+    </nav>
+    <a class="btn btn-sm btn-grad topbar-cta" href="https://wa.me/573112528699?text=Hola%20Akonti" target="_blank" rel="noopener">Hablemos</a>
+    <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <main class="blog-page" id="blog-root"></main>
+
+  <footer class="site-foot">© <span id="year"></span> Akonti S.A.S. · <a href="https://www.instagram.com/akonti.co/" target="_blank" rel="noopener">@akonti.co</a></footer>
+
+  <a class="wa-float" href="https://wa.me/573112528699?text=Hola%20Akonti" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+    <svg viewBox="0 0 24 24"><use href="#ico-wa"/></svg>
+  </a>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="akg" x1="0" y1="1" x2="1" y2="0">
+        <stop offset="0" stop-color="#2E1B7A"/><stop offset="1" stop-color="#8D1DD6"/>
+      </linearGradient>
+      <symbol id="isotipo" viewBox="0 0 100 100">
+        <g fill="none" stroke="url(#akg)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 16 L44 50 L14 84"/><path d="M47 16 H55 A34 34 0 0 1 55 84 H47"/>
+        </g>
+      </symbol>
+      <symbol id="ico-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.86 9.86 0 0 0 12.04 2Zm5.8 14.03c-.24.68-1.42 1.3-1.960 1.35-.5.05-1.13.07-1.83-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.75 1.230 1.6 1.99 1.1.98 2.03 1.28 2.32 1.43.29.14.46.12.63-.07.17-.2.72-.84.92-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.21.55.33.07.12.07.7-.17 1.38Z"/></symbol>
+    </defs>
+  </svg>
+
+  <script src="js/posts.js"></script>
+  <script>
+  (function () {
+    const root = document.getElementById("blog-root");
+    const posts = window.AKONTI_POSTS;
+    const { card, fecha, esc } = window.AkontiBlog;
+    const slug = new URLSearchParams(location.search).get("post");
+    const post = slug && posts.find(p => p.slug === slug);
+
+    if (post) {
+      document.title = post.titulo + " · Akonti";
+      const url = location.href;
+      const txt = encodeURIComponent(post.titulo + " — " + url);
+      root.innerHTML = `
+        <article class="article">
+          <a class="back" href="blog.html">← Volver al blog</a>
+          <span class="kicker">${esc(post.categoria)}</span>
+          <h1>${esc(post.titulo)}</h1>
+          <div class="post-meta"><span>${fecha(post.fecha)}</span><span>${esc(post.lectura)} de lectura</span><span>${esc(post.autor)}</span></div>
+          <div class="post-cover art-cover ${post.portada}"></div>
+          <div class="article-body">${post.cuerpo}</div>
+          <div class="share">
+            <span>Compartir</span>
+            <a class="btn btn-sm btn-grad" href="https://wa.me/?text=${txt}" target="_blank" rel="noopener">WhatsApp</a>
+            <a class="btn btn-sm btn-outline" href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}" target="_blank" rel="noopener">LinkedIn</a>
+            <button class="btn btn-sm btn-outline" id="copy">Copiar enlace</button>
+          </div>
+          <div class="join" style="margin-top:2rem">
+            <div><h3>¿Te quedó una duda?</h3><p>Escríbenos y la resolvemos contigo.</p></div>
+            <a class="btn btn-grad" href="https://wa.me/573112528699?text=${encodeURIComponent("Hola Akonti, leí el artículo \"" + post.titulo + "\" y tengo una pregunta")}" target="_blank" rel="noopener">Preguntar por WhatsApp</a>
+          </div>
+        </article>`;
+      document.getElementById("copy").addEventListener("click", e => {
+        navigator.clipboard.writeText(url).then(() => (e.target.textContent = "¡Copiado!"));
+      });
+    } else {
+      const cats = ["Todos", ...new Set(posts.map(p => p.categoria))];
+      root.innerHTML = `
+        <span class="kicker">Comunidad Akonti</span>
+        <h2>Blog para contadores y curiosos</h2>
+        <p class="lead">Tendencias, cambios normativos y herramientas prácticas, explicados sin rodeos.</p>
+        <div class="blog-filters">${cats.map((c, i) => `<button class="${i ? "" : "active"}" data-cat="${esc(c)}">${esc(c)}</button>`).join("")}</div>
+        <div class="posts" id="list"></div>`;
+      const list = document.getElementById("list");
+      const render = cat => {
+        list.innerHTML = posts.filter(p => cat === "Todos" || p.categoria === cat).map(p => card(p)).join("");
+      };
+      render("Todos");
+      root.querySelectorAll("[data-cat]").forEach(b => b.addEventListener("click", () => {
+        root.querySelectorAll("[data-cat]").forEach(x => x.classList.toggle("active", x === b));
+        render(b.dataset.cat);
+      }));
+    }
+  })();
+  </script>
+  <script src="js/main.js"></script>
+</body>
+</html>
